@@ -1,17 +1,15 @@
 // @ts-check
 import { test, expect } from '@playwright/test';
-import loginCred from '../loginCred.json';
+import { LoginPage } from './Page/loginPage';
+
 
 test.describe('Event hub e2e tests', () => {
     
     test.beforeEach('Login to event hub', async ({ page }) => {
         await page.goto('/login');
-        
-        // Fixed: Swapped deprecated .type() with .fill()
-        await page.getByRole('textbox', { name: 'Email' }).fill(loginCred.email);
-        await page.getByRole('textbox', { name: 'Password' }).fill(loginCred.password);
-        await page.getByRole('button', { name: 'Sign In' }).click();
-        
+        const loginPage = new LoginPage(page);
+        await loginPage.login();
+
         await expect(page.getByRole('heading', { name: 'Featured Events' })).toBeVisible();
     });
 
