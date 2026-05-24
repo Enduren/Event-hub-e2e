@@ -6,6 +6,7 @@ import { LoginPage } from './Page/loginPage';
 test.describe('Event hub e2e tests', () => {
     
     test.beforeEach('Login to event hub', async ({ page }) => {
+        // Step 1 — Login
         await page.goto('/login');
         const loginPage = new LoginPage(page);
         await loginPage.login();
