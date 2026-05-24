@@ -13,6 +13,10 @@ export class LoginPage {
         this.signInButton = page.getByRole('button', { name: 'Sign In' });
     }
 
+    async navigate() {
+        await this.page.goto('/login');
+    }
+    
     async login() {
         await this.emailInput.fill(loginCred.email);
         await this.passwordInput.fill(loginCred.password);

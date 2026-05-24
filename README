@@ -1,0 +1,12 @@
+Step 3 — Note on Playwright Architecture: Page Fixture vs Browser Context
+
+1. Page Fixture:
+   Gives you a single, ready-to-use page out of the box for the test,
+   abstracting away the context creation.
+2. Browser Context:
+   Acts as a separate browser session container (akin to an incognito window)
+   that can host and manage its own multiple pages.
+3. Isolation:
+   A fresh browser context starts with a completely isolated state—meaning
+   cookies, local storage, and session data do not leak between contexts.
+   This explains why the email field remained empty on the `isolatedPage`.
