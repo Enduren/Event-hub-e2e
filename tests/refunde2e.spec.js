@@ -90,6 +90,7 @@ test.describe('Event Hub Refund Eligibility Suite', () => {
         // Step 5 — Check refund eligibility (Spinner Assertion)
         await page.getByRole('button', { name: 'Check Refund Eligibility' }).click();
         
+        // Assert: spinner element (#refund-spinner) is immediately visible
         await expect(page.locator('#refund-spinner')).toBeVisible();
         await expect(page.locator('#refund-spinner')).toBeHidden({ timeout: 6000 });
 
